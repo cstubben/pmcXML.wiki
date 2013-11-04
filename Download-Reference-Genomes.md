@@ -1,4 +1,4 @@
-Note: These functions are from the `genomes` package (read.ncbi.ftp) or `genomes2`.
+Note: These functions are included in the `genomes` package (read.ncbi.ftp) or `genomes2`.
 
 There are over 30000 locus tag prefixes registered at
 [NCBI](http://www.ncbi.nlm.nih.gov/genomes/lltp.cgi) and almost 150 microbial
