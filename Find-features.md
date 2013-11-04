@@ -3,18 +3,19 @@ In order to extract locus tags from the `searchP` results, we use
 prefix, number of digits and optional suffixes (returned by `summaryTags`
 above) as the pattern string.
 
-	y <- searchP(x1, "BPS[SL][0-9]{4}")
+```R
+y <- searchP(x1, "BPS[SL][0-9]{4}")
 	
-	str_extract_all(y$citation, "BPS[SL][0-9]{4}[abc]?")
-	[[1]]
-	[1] "BPSS1279" "BPSL1771" "BPSS0842"
-	[[2]]
-	[1] "BPSL2311" "BPSL2312"
-	[[3]]
-	[1] "BPSS0404" "BPSL2945"
-	[[4]]
-	[1] "BPSL2787" "BPSL2810" "BPSS0417" "BPSS0429" "BPSS1825" "BPSS1834"
-
+str_extract_all(y$citation, "BPS[SL][0-9]{4}[abc]?")
+[[1]]
+[1] "BPSS1279" "BPSL1771" "BPSS0842"
+[[2]]
+[1] "BPSL2311" "BPSL2312"
+[[3]]
+[1] "BPSS0404" "BPSL2945"
+[[4]]
+[1] "BPSL2787" "BPSL2810" "BPSS0417" "BPSS0429" "BPSS1825" "BPSS1834"
+```
 In addition, many locus tags are arranged as pairs marking the start and end
 of a region such as a genomic island or operon. We also extract these pairs
 and expand the range using `seqIds` and the ordered list of locus tags from
