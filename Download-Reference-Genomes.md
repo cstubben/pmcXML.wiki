@@ -1,3 +1,5 @@
+Note: These functions are from the `genomes` package (read.ncbi.ftp) or `genomes2`.
+
 There are over 30000 locus tag prefixes registered at
 [NCBI](http://www.ncbi.nlm.nih.gov/genomes/lltp.cgi) and almost 150 microbial
 species have 20 or more sequenced strains with a different locus tag prefix.
