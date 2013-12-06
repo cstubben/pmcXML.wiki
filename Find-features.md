@@ -51,7 +51,7 @@ cited within a range, and the citation (sentence or collapsed row).
 	9  PMC3418162 Results BPSL2788  TRUE These include the main capsular polysaccharide biosynthesis (BPSL2787-BPSL2810) genes, two potential surface polysaccharide biosynthesis gene clusters (BPSS0417-BPSS0429 and BPSS1825-BPSS1834), majority of genes in the lipopolysaccharide (LPS) biosynthesis cluster and genes encoding for flagella assembly and chemotaxis.
 	10 PMC3418162 Results BPSL2789  TRUE These include the main capsular polysaccharide biosynthesis (BPSL2787-BPSL2810) genes, two potential surface polysaccharide biosynthesis gene clusters (BPSS0417-BPSS0429 and BPSS1825-BPSS1834), majority of genes in the lipopolysaccharide (LPS) biosynthesis cluster and genes encoding for flagella assembly and chemotaxis.
 
-The `pubmed` package includes a few other functions to find species and genes
+The `pmcXML` package includes a few other functions to find species and genes
 (using italic tags) and we are working on functions to find accessions,
 sequences and coordinates within the full-text, tables and supplements.
 In most articles, there are many gene names that are not included in the
