@@ -1,4 +1,4 @@
-The `pubmed` package includes three functions to parse full-text, tables
+The `pmcXML` package includes three functions to parse full-text, tables
 and supplements from the XML document (`pmcText, pmcTable, pmcSupp`).
 The `pmcText` function splits the XML document into main sections and also
 includes title, abstract, section titles, and captions from figure, table and
