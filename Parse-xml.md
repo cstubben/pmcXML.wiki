@@ -8,7 +8,8 @@ after genus abbreviations like *E. coli* or other common abbreviations such
 as Fig., et al., e.g., i.e., sp., ca., vs., and many others.  In this example,
 the `sapply` function is used to count the number of sentences in each section.
 
-	unlist(xpathSApply(doc, "//article", xmlValue))
+        id<-"PMC3418162"
+        doc <- pmcOAI(id)
 	x1 <- pmcText(doc)
 	sapply(x1, length)
 
@@ -32,6 +33,26 @@ the `sapply` function is used to count the number of sentences in each section.
 	[6] "Reduced expression in catabolic and housekeeping genes suggested lower energy requirement and growth arrest during macrophage infection, while expression of genes encoding anaerobic metabolism functions were up regulated."                                                         
 	[7] "However, whilst the type VI secretion system was up regulated, expression of many known virulence factors was not significantly modulated over the 6hours of infection."                                                                                                               
 	[8] "The transcriptome profile described here provides the first comprehensive view of how B. pseudomallei survives within host cells and will help identify potential virulence factors that are important for the survival and growth of B. pseudomallei within human cells."
+
+We are currently working on updating `pmcText` to optionally return text within every section title instead of main sections only.  The working code is currently in `pmcText2` below and is useful for relating features to subsections like "Expression of virulence factors" below.
+
+     x2 <- pmcText2(doc)
+     sapply(x2, length)
+                                                                 Main title                                                                    Abstract 
+                                                                          1                                                                           8 
+                                                                 Background                        Results; Infection model and bacterial RNA isolation 
+                                                                         21                                                                          18 
+                                Results; The global gene expression profile                         Results; Intracellular metabolism and ion transport 
+                                                                         18                                                                          13 
+          Results; Expression of virulence and virulence-associated factors                                             Results; Stress responses genes 
+                                                                          9                                                                           7 
+                 Results; DNA topology and growth arrest within macrophages                                                                  Discussion 
+                                                                         12                                                                          52 
+                                                                Conclusions                             Methods; Bacterial strain and growth conditions 
+                                                                          3                                                                           2 
+                                  Methods; Cell culture and infection model Methods; Intracellular survival and eukaryotic cell viability determination 
+
+
 
 
 The resulting list of vectors can be easily converted to a Corpus and further analyzed using the text-mining package.
