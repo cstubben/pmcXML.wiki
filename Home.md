@@ -10,4 +10,5 @@ Check the links for details
   * [[Download Reference Genomes]]
   * [[Find publications]]
   * [[Parse XML]]
+  * [[Using XPath]]
   * [[Find features]]
