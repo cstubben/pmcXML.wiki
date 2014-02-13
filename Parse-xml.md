@@ -37,7 +37,7 @@ the `sapply` function is used to count the number of sentences in each section.
 	[7] "However, whilst the type VI secretion system was up regulated, expression of many known virulence factors was not significantly modulated over the 6hours of infection."                                                                                                               
 	[8] "The transcriptome profile described here provides the first comprehensive view of how B. pseudomallei survives within host cells and will help identify potential virulence factors that are important for the survival and growth of B. pseudomallei within human cells."
 
-We are currently working on updating `pmcText` to optionally return text within every section title instead of main sections only.  The working code is currently in `pmcText2` and is useful for finding features within subsections like "Expression of virulence factors" below.
+We are currently working on updating `pmcText` to optionally return text within every section title instead of main sections only.  The working code is in `pmcText2` and is useful for finding features within subsections like "Expression of virulence factors" below.
 
      x2 <- pmcText2(doc)
      sapply(x2, length)
