@@ -52,14 +52,14 @@ The first function below will list all 27 section titles and the second function
     [11] "DNA topology and growth arrest within macrophages"        "Discussion"                                              
    
     xpathSApply(doc, "//body/sec/title", xmlValue)
-    [1] "Background"             "Results"                "Discussion"             "Conclusions"            "Methods"                "Competing interests"   
-    [7] "Authors’ contributions" "Supplementary Material"
+    [1] "Background"             "Results"                "Discussion"             "Conclusions"            "Methods"               
+    [6] "Competing interests"    "Authors’ contributions" "Supplementary Material"
 
 The `pmcText` function currently uses the second XPath query to split the document into main sections using `getNodeSet` and then loops through each section to split the full text into complete sentences.
 
     x <-getNodeSet(doc, "//body/sec")
 
-In many cases, we would like to find features associated with subsections like "Expression of virulence factors" above.  Our current solution is to use `xmlAncestors` to count the number of section title parents, thus allowing us to get a vector of subsection names and their indentation level in the tree/hierarchy.  We use the `path.string` function to write the entire path string, so subsections at any depth will contain a delimited list of all parent titles.  Finally, we loop through these new subsections and save a list of full text sentences.  As always, we welcome any comments or suggestions on improving the code.
+In many cases, we would like to find features associated with subsections like "Expression of virulence factors" above.  Our current solution is to use `xmlAncestors` to count the number of section title parents, thus allowing us to get a vector of subsection names and their level in the tree/hierarchy. __We use the `path.string` function to write the entire path string, so subsections at _any_ depth will contain a delimited list of all parent titles.  Finally, we loop through the subsections and save a list of full text sentences.  As always, we welcome any comments or suggestions on improving the code.
 
     doc2 <- xmlDoc(x[[2]])  
     y <- xpathSApply(doc2, "//sec/title", xmlValue)
