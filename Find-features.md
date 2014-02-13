@@ -1,6 +1,4 @@
-In order to extract locus tags from the `searchP` results, we use
-`str_extract_all` in the `stringr` package to extract locus tags using the
-prefix, number of digits and optional suffixes (returned by `summaryTags`
+We use `str_extract_all` in the `stringr` package to extract locus tags from the `searchP` results using the prefix, number of digits and optional suffixes (returned by `summaryTags`
 above) as the pattern string.
 
 ```R
