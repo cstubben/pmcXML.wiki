@@ -1,9 +1,9 @@
-This section describes some internal XML parsing details using the [XML package](http://cran.r-project.org/web/packages/XML/index.html).   The `xmlParse` function reads the XML files from the PMC OAI service and generates the XML tree within the R session, so objects are stored as an `XMLInternalDocument` class and can be queried using XPath expressions. 
+This section describes some internal XML parsing details using the [XML package](http://cran.r-project.org/web/packages/XML/index.html).   The `pmcOAI` function using `xmlParse` to read the XML file and generate the XML tree within the R session, so objects are stored as an `XMLInternalDocument` class and can be queried using XPath expressions below. 
 
     id <- "PMC3418162"
     doc <- pmcOAI(id)
 
-A number of different XPath queries can be used to explore the XML document content and a few are described below including `xpathSApply` and `getNodeSet`.  This query list all 87 tags and counts the number of occurrences (only first 16 displayed).
+This query list all 87 tags and counts the number of occurrences (only first 16 displayed).
 
     table( xpathSApply(doc, "//*", xmlName)) 
                abstract                    aff                article     article-categories 
@@ -43,7 +43,7 @@ Captions may also be associated with figures, tables and supplements, so listing
 
 The first function below will list all 27 section titles and the second functions lists only the 8 main sections in the document (not subsections). 
 
-xpathSApply(doc, "//sec/title", xmlValue)
+    xpathSApply(doc, "//sec/title", xmlValue)
      [1] "Background"                                               "Results"                                                 
      [3] "Conclusions"                                              "Background"                                              
      [5] "Results"                                                  "Infection model and bacterial RNA isolation"             
@@ -51,12 +51,29 @@ xpathSApply(doc, "//sec/title", xmlValue)
      [9] "Expression of virulence and virulence-associated factors" "Stress responses genes"                                  
     [11] "DNA topology and growth arrest within macrophages"        "Discussion"                                              
    
-xpathSApply(doc, "//body/sec/title", xmlValue)
-[1] "Background"             "Results"                "Discussion"             "Conclusions"            "Methods"                "Competing interests"   
-[7] "Authors’ contributions" "Supplementary Material"
+    xpathSApply(doc, "//body/sec/title", xmlValue)
+    [1] "Background"             "Results"                "Discussion"             "Conclusions"            "Methods"                "Competing interests"   
+    [7] "Authors’ contributions" "Supplementary Material"
 
 The `pmcText` function currently uses the second XPath query to split the document into main sections using `getNodeSet` and then loops through each section to split the full text into complete sentences.
 
-x <-getNodeSet(doc, "//body/sec")
+    x <-getNodeSet(doc, "//body/sec")
+
+In many cases, we would like to find features associated with subsections like "Expression of virulence factors" above.  Our current solution is to use `xmlAncestors` to count the number of section title parents, thus allowing us to get a list of titles and an indentation level in the hierarchy.  We use the `path.string` function to write the entire path string, so titles and any depth will contain a delimited list of all parent titles.  Finally, we loop through these new subsections and save a list of full text sentences.  As always, we welcome any comments or suggestions on improving the code.
+
+    doc2 <- xmlDoc(x[[2]])  
+    y <- xpathSApply(doc2, "//sec/title", xmlValue)
+    n <- xpathSApply(doc2, "//sec/title", function(y) length(xmlAncestors(y) ))
+    n
+    [1] 2 3 3 3 3 3 3
+    path <- path.string(y, n)
+    path
+    [1] "Results"                                                           "Results; Infection model and bacterial RNA isolation"             
+    [3] "Results; The global gene expression profile"                       "Results; Intracellular metabolism and ion transport"              
+    [5] "Results; Expression of virulence and virulence-associated factors" "Results; Stress responses genes"                                  
+    [7] "Results; DNA topology and growth arrest within macrophages"       
+
+
+
 
 
