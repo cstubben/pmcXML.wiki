@@ -1,4 +1,4 @@
-This section describes some internal XML parsing details using the [XML package](http://cran.r-project.org/web/packages/XML/index.html).   The `pmcOAI` function using `xmlParse` to read the XML file and generate the XML tree within the R session, so objects are stored as an `XMLInternalDocument` class and can be queried using XPath expressions below. 
+This section describes some internal XML parsing details using the [XML package](http://cran.r-project.org/web/packages/XML/index.html).   The `pmcOAI` function uses `xmlParse` to generate the XML tree within the R session, so objects are stored as an `XMLInternalDocument` class and can be queried using XPath expressions below. 
 
     id <- "PMC3418162"
     doc <- pmcOAI(id)
