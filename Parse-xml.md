@@ -1,3 +1,8 @@
+The XML version of Open Access articles are downloaded from the Open Archives Initiative (OAI) service using the `pmcOAI` function.  This function also adds carets (^) within superscript tags and hyperlinked table footnotes for displaying as plain text (since numeric footnotes are often associated with numeric values or character footnotes are added to ends of locus tags, for example, BPSL0075<sup>a</sup> is displayed as BPSL0075^a and not BPSL0075a since both BPSL0075 and BPSL0075a are valid tag names).  The function also saves a local copy for future use and will use that copy instead of downloading a second time (therefore a directory path should be specified as an option, default is ~/downloads/pmc).  In this example, the last reference in the list above from [Chieng et al 2012](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3418162) is loaded into R using the OAI service. For details on parsing XML using XPath expressions and the XML package, see ...  
+
+    id<-"PMC3418162"
+    doc <- pmcOAI(id)
+
 The `pmcXML` package includes three functions to parse full-text, tables
 and supplements from the XML document (`pmcText, pmcTable, pmcSupp`).
 The `pmcText` function splits the XML document into main sections and also
@@ -8,8 +13,6 @@ after genus abbreviations like *E. coli* or other common abbreviations such
 as Fig., et al., e.g., i.e., sp., ca., vs., and many others.  In this example,
 the `sapply` function is used to count the number of sentences in each section.
 
-    id<-"PMC3418162"
-    doc <- pmcOAI(id)
 	x1 <- pmcText(doc)
 	sapply(x1, length)
 
