@@ -8,8 +8,8 @@ after genus abbreviations like *E. coli* or other common abbreviations such
 as Fig., et al., e.g., i.e., sp., ca., vs., and many others.  In this example,
 the `sapply` function is used to count the number of sentences in each section.
 
-        id<-"PMC3418162"
-        doc <- pmcOAI(id)
+   id<-"PMC3418162"
+   doc <- pmcOAI(id)
 	x1 <- pmcText(doc)
 	sapply(x1, length)
 
