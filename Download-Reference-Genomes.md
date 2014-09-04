@@ -13,7 +13,7 @@ You can search Entrez Genomes to find strains that are often mentioned in the li
 	table(values(bpgff)$feature)
 
 	    CDS miscRNA  pseudo    rRNA    tRNA 
-	   5728       8     127      12      61 
+	   5727       8     127      12      61 
      
 The `summaryTag` function in the `genomes2` package lists the locus tag prefixes, suffixes and tag ranges
 from coding regions.  The prefixes are needed to search PMC, create
@@ -26,18 +26,18 @@ names in the literature that are not found within GFF3 files.
 	summaryTag(bpgff)
 	$prefix
 	BPSL BPSS 
-	3399 2329 
+	3398 2329 
 
 	$suffix
 	 a  A  b  B  c  d 
-	36 42  3  6  1  1 
+	36 41  7  6  1  1 
 
 	$range
 	[1]    1 3431
 
 	$digits
 	   4 
-	5728 
+	5727 
 
 Finally, this saves the tags and gene names.
 
