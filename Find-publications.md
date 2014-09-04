@@ -8,7 +8,7 @@ OR BPSL3* OR BPSS0* OR BPSS1* OR BPSS2*)" since there are two chromosomes.
 We restrict the number of spurious matches by limiting the results to
 articles with the genus name in the title or abstract. We also find matches
 to articles in the OA subset since these are available for text-mining as XML.
-This query returns 70 [publications](/inst/doc/bp_refs.tab) on Sep 4, 2014.
+This query returns 70 publications on Sep 4, 2014.
 
 
 	tags <- "(BPSL0* OR BPSL1* OR BPSL2* OR BPSL3* OR BPSS0* OR BPSS1* OR BPSS2*)"
