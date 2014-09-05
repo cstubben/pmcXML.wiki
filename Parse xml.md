@@ -56,7 +56,7 @@ $Abstract
 ...
 ```
 
-The resulting list can be easily converted to a Corpus and further analyzed using the text-mining package.
+The resulting list can be grouped into all text or main sections and also converted to a Corpus and further analyzed using the text-mining package.
 
 	package(tm)
 	Corpus(VectorSource(txt))
