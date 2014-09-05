@@ -192,10 +192,7 @@ The `pmcMetadata` function parses various metadata fields from the XML document 
 
 ```R
 meta<-pmcMetadata(doc)
-R> meta
-$id
-[1] "22823543"
-
+meta
 $title
 [1] "Burkholderia pseudomallei transcriptional adaptation in macrophages"
 
@@ -236,7 +233,8 @@ $author
 [1] "Sylvia Chieng" "Laura Carreto" "Sheila Nathan"
 
 $affiliation
-[1] "School of Biosciences and Biotechnology, Faculty of Science and Technology, Universiti Kebangsaan Malaysia, Bangi, 43600, Malaysia" "CESAM and Departamento de Biologia, Universidade de Aveiro, Campus de Santiago, Aveiro, 3810-193, Portugal"                        
+[1] "School of Biosciences and Biotechnology, Faculty of Science and Technology, Universiti Kebangsaan Malaysia, Bangi, 43600, Malaysia"
+[2] "CESAM and Departamento de Biologia, Universidade de Aveiro, Campus de Santiago, Aveiro, 3810-193, Portugal"                        
 
 $Keywords
 [1] "Burkholderia pseudomallei" "Macrophage"                "Transcriptome analysis"   
@@ -245,9 +243,18 @@ $subject
 [1] "Research Article"
 
 $MeSH
- [1] "Adaptation, Physiological"                          "Bacterial Proteins/genetics"                        "Bacterial Proteins/metabolism"                      "Burkholderia pseudomallei/genetics"                 "Burkholderia pseudomallei/growth &amp; development" "Burkholderia pseudomallei/metabolism"               "Down-Regulation"                                   
- [8] "Gene Expression Profiling"                          "Humans"                                             "Macrophages/metabolism"                             "Macrophages/microbiology"                           "Oligonucleotide Array Sequence Analysis"            "RNA, Bacterial/metabolism"                          "Sigma Factor/genetics"                             
-[15] "Sigma Factor/metabolism"                            "Time Factors"                                       "Transcriptome"                                      "U937 Cells"                                         "Up-Regulation"  
+ [1] "Adaptation, Physiological"                          "Bacterial Proteins/genetics"                       
+ [3] "Bacterial Proteins/metabolism"                      "Burkholderia pseudomallei/genetics"                
+ [5] "Burkholderia pseudomallei/growth &amp; development" "Burkholderia pseudomallei/metabolism"              
+ [7] "Down-Regulation"                                    "Gene Expression Profiling"                         
+ [9] "Humans"                                             "Macrophages/metabolism"                            
+[11] "Macrophages/microbiology"                           "Oligonucleotide Array Sequence Analysis"           
+[13] "RNA, Bacterial/metabolism"                          "Sigma Factor/genetics"                             
+[15] "Sigma Factor/metabolism"                            "Time Factors"                                      
+[17] "Transcriptome"                                      "U937 Cells"                                        
+[19] "Up-Regulation"                                     
+
+ 
 ```
 
 Finally, we typically combine the results from the five functions above into a single list and use `listToSolr` to write the contents a Solr XML file for indexing.
