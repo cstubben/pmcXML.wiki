@@ -117,21 +117,10 @@ The caption and footnotes for each table are also saved as attributes.
 
 
 Subheadings are common in many tables like [Table
-2](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3418162/table/T2) and since
-we often need to display a single row only, these subheadings are repeated down
-the rows using `repeatSub`.  In addition, we can collapse the row into a single
-delimited string containing column names and row values using `collapse2`.
-The `searchPMC` function may also be used to search the tables and returns
-the table name and matching rows in collapsed format.
+2](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3418162/table/T2) and these can be repeated down
+the rows using `repeatSub` or automatically detected when collapsing the table into a vector for displaying a single row (searchPMC will also search tables and return matching rows in this format) 
 
-	t2 <- repeatSub(x2[[2]])
-	t2
-	             subheading                 Functional class or pathway No. of genes regulated No. of genes in genome Significance (p-value)
-	1    Up-regulated genes      Benzoate degradation via hydroxylation                      3                     29           3.33 × 10^-2
-	2  Down-regulated genes Amino sugar and nucleotide sugar metabolism                     22                     39          7.98 × 10^-10
-	3  Down-regulated genes                        Bacterial chemotaxis                     23                     46           2.65 × 10^-9
-
-	collapse2(t2)[1:3]
+	collapse2(x2[[2]])[1:3]
 	[1] "Row 1 of 11; subheading=Up-regulated genes;Functional class or pathway=Benzoate degradation via hydroxylation;No. of genes regulated=3;No. of genes in genome=29;Significance (p-value)=3.33 × 10^-2"         
 	[2] "Row 2 of 11; subheading=Down-regulated genes;Functional class or pathway=Amino sugar and nucleotide sugar metabolism;No. of genes regulated=22;No. of genes in genome=39;Significance (p-value)=7.98 × 10^-10"
 	[3] "Row 3 of 11; subheading=Down-regulated genes;Functional class or pathway=Bacterial chemotaxis;No. of genes regulated=23;No. of genes in genome=46;Significance (p-value)=2.65 × 10^-9" 
