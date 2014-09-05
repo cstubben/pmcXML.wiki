@@ -42,11 +42,7 @@ cited within a range, and the citation (sentence or collapsed row).
 	3  PMC3418162 Results BPSS0842 FALSE Anaerobic metabolism pathway genes such as BPSS1279 (threonine dehydratase), BPSL1771 (cobalamin biosynthesis protein CbiG) and BPSS0842 (benzoylformate decarboxylase) were up-regulated throughout the infection period.                                                                                                       
 	4  PMC3418162 Results BPSL2311 FALSE Nevertheless, none of the components of the anaerobic respiratory chain showed significant changes in expression except for BPSL2311 (putative respiratory nitrate reductase delta chain) and BPSL2312 (putative respiratory nitrate reductase gamma chain) that were induced at the early stage of infection.                   
 	5  PMC3418162 Results BPSL2312 FALSE Nevertheless, none of the components of the anaerobic respiratory chain showed significant changes in expression except for BPSL2311 (putative respiratory nitrate reductase delta chain) and BPSL2312 (putative respiratory nitrate reductase gamma chain) that were induced at the early stage of infection.                   
-	6  PMC3418162 Results BPSS0404 FALSE The major nitrogen source in the intracellular compartment is most likely methylamine and purine as suggested by the increased expression of methylamine utilization protein (BPSS0404) and allantoicase (BPSL2945).                                                                                                             
-	7  PMC3418162 Results BPSL2945 FALSE The major nitrogen source in the intracellular compartment is most likely methylamine and purine as suggested by the increased expression of methylamine utilization protein (BPSS0404) and allantoicase (BPSL2945).                                                                                                             
-	8  PMC3418162 Results BPSL2787 FALSE These include the main capsular polysaccharide biosynthesis (BPSL2787-BPSL2810) genes, two potential surface polysaccharide biosynthesis gene clusters (BPSS0417-BPSS0429 and BPSS1825-BPSS1834), majority of genes in the lipopolysaccharide (LPS) biosynthesis cluster and genes encoding for flagella assembly and chemotaxis.
-	9  PMC3418162 Results BPSL2788  TRUE These include the main capsular polysaccharide biosynthesis (BPSL2787-BPSL2810) genes, two potential surface polysaccharide biosynthesis gene clusters (BPSS0417-BPSS0429 and BPSS1825-BPSS1834), majority of genes in the lipopolysaccharide (LPS) biosynthesis cluster and genes encoding for flagella assembly and chemotaxis.
-	10 PMC3418162 Results BPSL2789  TRUE These include the main capsular polysaccharide biosynthesis (BPSL2787-BPSL2810) genes, two potential surface polysaccharide biosynthesis gene clusters (BPSS0417-BPSS0429 and BPSS1825-BPSS1834), majority of genes in the lipopolysaccharide (LPS) biosynthesis cluster and genes encoding for flagella assembly and chemotaxis.
+
 
 The `pmcXML` package includes a few other functions to find species and genes
 (using italic tags) and we are working on functions to find accessions,
@@ -78,7 +74,9 @@ table(x$gene)
 rpoABCZ    rpoS    tssD    tssH    tssM    virA   virAG    virG 
       1       3       2       1       1       1       1       1
 
-unique(x$gene[!x$gene %in% bpgenes])
+sort(unique(x$gene[!x$gene %in% bpgenes]))
+ [1] "bimA"    "bprC"    "bspR"    "catAC"   "cbiG"    "dspA"    "fhaB"    "fhaC"    "ftsABH" 
+[10] "hcp1"    "parA"    "rpoABCZ" "tssD"    "tssH"    "tssM"    "virA"    "virAG"   "virG" 
 
 ```
 
