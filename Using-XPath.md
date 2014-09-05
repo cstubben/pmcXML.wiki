@@ -39,26 +39,30 @@ Captions may also be associated with figures, tables and supplements, so listing
     [2] "Gene function enrichment analysis of B. pseudomallei common up-regulated and down-regulated genes throughout growth within host macrophages"
     [3] "List of oligonucleotides used in real-time qPCR experiments" 
 
-The first function below will list all 27 section titles and the second functions lists only the 8 main sections in the document (not subsections). 
-
-    xpathSApply(doc, "//sec/title", xmlValue)
-     [1] "Background"                                               "Results"                                                 
-     [3] "Conclusions"                                              "Background"                                              
-     [5] "Results"                                                  "Infection model and bacterial RNA isolation"             
-     [7] "The global gene expression profile"                       "Intracellular metabolism and ion transport"              
-     [9] "Expression of virulence and virulence-associated factors" "Stress responses genes"                                  
-    [11] "DNA topology and growth arrest within macrophages"        "Discussion"                                              
-   
-    xpathSApply(doc, "//body/sec/title", xmlValue)
-    [1] "Background"             "Results"                "Discussion"             "Conclusions"            "Methods"               
-    [6] "Competing interests"    "Authors’ contributions" "Supplementary Material"
-
-
-
-In many cases, we would like to find features associated with subsections like "Expression of virulence factors" above.  Our current solution is to use `xmlAncestors` to count the number of section title parents, thus allowing us to get a vector of subsection names and their level in the tree/hierarchy. We use the `path.string` function to write the entire path string, so subsections at _any_ depth will contain a delimited list of all parent titles.  
+The first function below will list all 23 section titles and the second functions lists only the 8 main sections in the document (not subsections). 
 
 ```R
 sec <- xpathSApply(doc, "//body//sec/title", xmlValue)
+sec
+ [1] "Background"                                                        
+ [2] "Results"                                                           
+ [3] "Infection model and bacterial RNA isolation"                       
+ [4] "The global gene expression profile"                                
+ [5] "Intracellular metabolism and ion transport"                        
+ [6] "Expression of virulence and virulence-associated factors"          
+ [7] "Stress responses genes"                                            
+ [8] "DNA topology and growth arrest within macrophages"                 
+ [9] "Discussion"                                                                             
+   
+xpathSApply(doc, "//body/sec/title", xmlValue)
+[1] "Background"             "Results"                "Discussion"             "Conclusions"            "Methods"               
+[6] "Competing interests"    "Authors’ contributions" "Supplementary Material"
+
+
+
+In many cases, we would like to find features associated with subsections like "Expression of virulence factors" above.  Our current solution is to use `xmlAncestors` to count the number of section title parents, thus allowing us to get the level in the tree/hierarchy. We use the `path.string` function to write the entire path string, so subsections at _any_ depth will contain a delimited list of all parent titles.  
+
+```R
 n <- xpathSApply(doc, "//body//sec/title", function(y) length(xmlAncestors(y) ))
 path <- path.string(sec, n)
 path
