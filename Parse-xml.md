@@ -7,7 +7,7 @@ The `pmcXML` package includes three functions to parse full-text, tables
 and supplements from the XML document (`pmcText, pmcTable, pmcSupp`).
 The `pmcText` function splits the XML document into subsections and also
 includes title, abstract, section titles, and captions from figure, table and
-supplements (references are optional).  In addition, the text within paragraph tags in each
+supplements.  In addition, the text within paragraph tags in each
 subsection is split by default into complete sentences using either `sentDetect` in `openNLP` or `splitP` in this package (since sentDetect does not split on sentences ending in numbers like Table 1).  In this example, the `sapply` function is used to count the number of sentences in each subsection.  Also, note that the full path to subsection titles are included in the list names.
 
 	txt <- pmcText(doc)
