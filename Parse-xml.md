@@ -11,8 +11,8 @@ supplements.  Each subsection is either a vector of paragraphs or sentences whic
 using `sentDetect` in `openNLP` or `splitP` in this package (this latter option was kept since sentDetect does not split on sentences ending in numbers like Table 1).  Finally,  the full path to subsection titles are included in the list names.
 
 ```R
-txt <- pmcText(doc, sentence=FALSE)  #vector of paragraphs
-txt <- pmcText(doc, openNLP=TRUE)    # vector sentences split by openNLP  
+txt <- pmcText(doc, sentence=FALSE)  # list with vector of paragraphs
+txt <- pmcText(doc, openNLP=TRUE)    # list with vector sentences split by openNLP  
 txt <- pmcTxt(doc)   ## default
 length(txt)  # list with title, abstract, 20 subsections,  3 captions and section titles
 [1] 26
