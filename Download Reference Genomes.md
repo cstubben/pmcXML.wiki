@@ -20,8 +20,7 @@ from coding regions.  The prefixes are needed to search PMC, create
 the string pattern to extract locus tags from XML, and expand tag pairs marking the
 start and end of a region.  Alternately, the locus
 tags or gene names could be used as a dictionary to find matches within the
-document, but in many cases there are new locus tags and especially gene
-names in the literature that are not found within GFF3 files.
+document, but in many cases there are new locus tags that are not found within GFF3 files.
 
 	summaryTag(bpgff)
 	$prefix
