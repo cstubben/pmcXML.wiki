@@ -5,10 +5,9 @@ The XML version of Open Access articles are downloaded from the [PMC Open Archiv
 
 The `pmcXML` package includes separate functions to parse full-text, tables
 and supplements from the XML document (`pmcText, pmcTable, pmcSupp`).
-The `pmcText` function splits the XML document into a list of subsections and also
-includes title, abstract, section titles, and captions from figure, table and
-supplements.  Each subsection is either a vector of paragraphs or sentences which are split 
-using `sentDetect` in `openNLP` or `splitP` in this package (this latter option was kept since sentDetect does not split on sentences ending in numbers like Table 1).  Finally,  the full path to subsection titles are included in the list names.
+The `pmcText` function splits the XML document into a list of subsections and 
+each subsection is either a vector of paragraphs or sentences which are split 
+using `sentDetect` in the `openNLP` package or `splitP` in this package (this latter option was kept since `sentDetect` does not split on sentences ending in numbers like Table 1).  Finally,  the full path to subsection titles are included in the list names.
 
 ```R
 txt <- pmcText(doc, sentence=FALSE)  # list with vector of paragraphs
@@ -61,7 +60,7 @@ The resulting list can be grouped into all text or main sections and also conver
 	package(tm)
 	Corpus(VectorSource(txt))
 
-The txt list can also be searched directly using the `grep` function.  Since these
+The `txt` list can also be searched directly using the `grep` function.  Since these
 types of searches are common, we created a wrapper called `searchPMC` that
 returns the results as a single table.  The `findTags`, `findGenes` and other
 functions described in the next section also use `searchPMC` to find matches.
