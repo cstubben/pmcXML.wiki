@@ -45,7 +45,7 @@ The resulting list of vectors can be easily converted to a Corpus and further an
 	Corpus(VectorSource(txt))
 
 The list can also be searched directly using the `grep` function.  Since these
-types of searches are common, we created a wrapper called `searchP` that
+types of searches are common, we created a wrapper called `searchPMC` that
 returns the results as a single table.  The `findTags`, `findGenes` and other
 functions described in the next section also use `searchPMC` to find matches.
 
@@ -104,7 +104,7 @@ Subheadings are common in many tables like [Table
 we often need display a single row only, these subheadings are repeated down
 the rows using `repeatSub`.  In addition, we collapse the row into a single
 delimited string containing column names and row values using `collapse2`.
-The `searchP` function may also be used to search the tables and returns
+The `searchPMC` function may also be used to search the tables and returns
 the table name and matching rows in collapsed format.
 
 	t2 <- repeatSub(x2[[2]])
@@ -115,9 +115,9 @@ the table name and matching rows in collapsed format.
 	3  Down-regulated genes                        Bacterial chemotaxis                     23                     46           2.65 × 10^-9
 
 	collapse2(t2)[1:3]
-	[1] "subheading=Up-regulated genes;Functional class or pathway=Benzoate degradation via hydroxylation;No. of genes regulated=3;No. of genes in genome=29;Significance (p-value)=3.33 × 10^-2"         
-	[2] "subheading=Down-regulated genes;Functional class or pathway=Amino sugar and nucleotide sugar metabolism;No. of genes regulated=22;No. of genes in genome=39;Significance (p-value)=7.98 × 10^-10"
-	[3] "subheading=Down-regulated genes;Functional class or pathway=Bacterial chemotaxis;No. of genes regulated=23;No. of genes in genome=46;Significance (p-value)=2.65 × 10^-9" 
+	[1] "Row 1 of 11; subheading=Up-regulated genes;Functional class or pathway=Benzoate degradation via hydroxylation;No. of genes regulated=3;No. of genes in genome=29;Significance (p-value)=3.33 × 10^-2"         
+	[2] "Row 2 of 11; subheading=Down-regulated genes;Functional class or pathway=Amino sugar and nucleotide sugar metabolism;No. of genes regulated=22;No. of genes in genome=39;Significance (p-value)=7.98 × 10^-10"
+	[3] "Row 3 of 11; subheading=Down-regulated genes;Functional class or pathway=Bacterial chemotaxis;No. of genes regulated=23;No. of genes in genome=46;Significance (p-value)=2.65 × 10^-9" 
 	
 	searchP(x2, "BPS[SL]")  # 32 rows
 
