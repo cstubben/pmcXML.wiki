@@ -1,4 +1,5 @@
-The `pmcOAI` function loads Open Access articles from PMC into an `XMLInternalDocument`.  There are a number of helper functions that parse the XML document including
+The `pmcOAI` function loads Open Access articles from PMC into an `XMLInternalDocument`.  Other functions are used to parse the XML document including
+
   *`pmcText` splits xml into a list of subsections, where each subsection is a vector of paragraphs or sentences
   *`pmcTable` extracts tables into a list of data frames
   *`pmcSupp` lists supplementary files and optionally downloads them
