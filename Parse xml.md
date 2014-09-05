@@ -61,7 +61,7 @@ The resulting list can be easily converted to a Corpus and further analyzed usin
 	package(tm)
 	Corpus(VectorSource(txt))
 
-The list can also be searched directly using the `grep` function.  Since these
+The txt list can also be searched directly using the `grep` function.  Since these
 types of searches are common, we created a wrapper called `searchPMC` that
 returns the results as a single table.  The `findTags`, `findGenes` and other
 functions described in the next section also use `searchPMC` to find matches.
