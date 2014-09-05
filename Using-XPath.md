@@ -71,6 +71,7 @@ path
  [4] "Results; The global gene expression profile"                                
  [5] "Results; Intracellular metabolism and ion transport"                        
  [6] "Results; Expression of virulence and virulence-associated factors" 
+ ...
 ```
 
   
