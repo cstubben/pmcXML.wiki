@@ -45,7 +45,7 @@ cited within a range, and the citation (sentence or collapsed row).
 
 
 The `pmcXML` package includes a few other functions to find species and genes
-(using italic tags) and we are working on functions to find accessions,
+and we are working on functions to find accessions,
 sequences and coordinates within the full-text, tables and supplements.
 In most articles, there are many gene names that are not included in the
 RefSeq GFF3 file and more work is needed to track down the source of these
