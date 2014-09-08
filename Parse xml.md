@@ -245,4 +245,4 @@ $MeSH
  
 ```
 
-Finally, we typically combine the results from the five functions above into a single list and use `listToSolr` to write the contents a Solr XML file for indexing.
+Finally, we typically combine the results from the five functions above into a single list and use `listToSolr` to write the contents to a Solr XML file for indexing.
