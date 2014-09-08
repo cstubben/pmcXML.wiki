@@ -1,5 +1,4 @@
-The next step is to find relevant publications containing any *B. pseudomallei*
-K96243 locus tag.  Searching for a single locus tag in a full-text database
+Searching for a single locus tag in a full-text database
 like PMC is straightforward, for example, enter "BPSS1492" in the search box
 and this returns 10 articles (accessed May 20, 2013).  To find all full-text
 articles with any locus tag, we use the tag prefix and first digit from the
