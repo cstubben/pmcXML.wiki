@@ -1,6 +1,6 @@
 Searching for a single locus tag in a full-text database
 like PMC is straightforward, for example, enter "BPSS1492" in the search box
-and this returns 10 articles (accessed May 20, 2013).  To find all full-text
+and this returns 13 articles.  To find all full-text
 articles with any locus tag, we use the tag prefix and first digit from the
 GFF3 file to build a wildcard search, in this case "(BPSL0* OR BPSL1* OR BPSL2*
 OR BPSL3* OR BPSS0* OR BPSS1* OR BPSS2*)" since there are two chromosomes.
