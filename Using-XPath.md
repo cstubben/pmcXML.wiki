@@ -60,7 +60,7 @@ xpathSApply(doc, "//body/sec/title", xmlValue)
 [6] "Competing interests"    "Authors’ contributions" "Supplementary Material"
 ```
 
-In many cases, we would like to find features associated with subsections like "Expression of virulence factors" above.  Our current solution is to use `xmlAncestors` to count the number of section title parents, thus allowing us to get the level in the tree/hierarchy. We use the `path.string` function to write the entire path string, so subsections at _any_ depth will contain a delimited list of all parent titles.  
+In many cases, we would like to find features associated with subsections like "Expression of virulence factors" above.  Our current solution is to use `xmlAncestors` to count the number of section title parents to get the level in the tree/hierarchy. We use the `path.string` function to write the entire path string, so subsections at _any_ depth will contain a delimited list of all parent titles.  
 
 ```R
 n <- xpathSApply(doc, "//body//sec/title", function(y) length(xmlAncestors(y) ))
