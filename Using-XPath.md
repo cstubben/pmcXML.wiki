@@ -5,6 +5,7 @@ This section describes some internal XML parsing details using the [XML package]
 
 This query list all 87 tags and counts the number of occurrences (only first 16 displayed).
 
+    summary(doc)   # or
     table( xpathSApply(doc, "//*", xmlName)) 
                abstract                    aff                article     article-categories 
                       1                      2                      1                      1 
