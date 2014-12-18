@@ -5,42 +5,42 @@ id <- "PMC3418162"
 doc <- pmcOAI(id)
 ```
 This query list all 87 tags and counts the number of occurrences (only first 16 displayed).
-
-    summary(doc)   # or
-    table( xpathSApply(doc, "//*", xmlName)) 
-               abstract                    aff                article     article-categories 
-                      1                      2                      1                      1 
-             article-id           article-meta          article-title                   back 
-                      4                      1                     62                      1 
-                   body                   bold                caption                    col 
-                      1                     40                     13                     13 
-               colgroup                contrib          contrib-group       copyright-holder 
-                      3                      3                      1                      1 
-  
+```R
+summary(doc)   # or
+table( xpathSApply(doc, "//*", xmlName)) 
+           abstract                    aff                article     article-categories 
+                  1                      2                      1                      1 
+         article-id           article-meta          article-title                   back 
+                  4                      1                     62                      1 
+               body                   bold                caption                    col 
+                  1                     40                     13                     13 
+           colgroup                contrib          contrib-group       copyright-holder 
+                  3                      3                      1                      1 
+```  
 You can search down the XML tree and find the three main nodes of a PMC XML file.  These include the front with abstract, body with main text, and back with references.
-
-    xpathSApply(doc, "//article/*", xmlName)
-    [1] "front" "body"  "back"
-
+```R
+xpathSApply(doc, "//article/*", xmlName)
+[1] "front" "body"  "back"
+```
 In some cases, tag names are not specific, so searching up the tree may help find a specific type of tag.  For example, article-titles are included within the references or main title and therefore both tags are needed to return the main title.
-
-    table( xpathSApply(doc, "//article-title/..", xmlName) )
-    mixed-citation    title-group 
-                61              1 
-    xpathSApply(doc, "//title-group/article-title", xmlValue)
-    [1] "Burkholderia pseudomallei transcriptional adaptation in macrophages"
-
+```R
+table( xpathSApply(doc, "//article-title/..", xmlName) )
+mixed-citation    title-group 
+            61              1 
+xpathSApply(doc, "//title-group/article-title", xmlValue)
+[1] "Burkholderia pseudomallei transcriptional adaptation in macrophages"
+```
 Captions may also be associated with figures, tables and supplements, so listing only table captions requires adding the table-wrap node before the caption.
+```R
+table( xpathSApply(doc, "//caption/parent::node()", xmlName) )
+  fig                  media supplementary-material             table-wrap 
+    8                      1                      1                      3 
 
-    table( xpathSApply(doc, "//caption/parent::node()", xmlName) )
-      fig                  media supplementary-material             table-wrap 
-        8                      1                      1                      3 
-
-    xpathSApply(doc, "//table-wrap/caption", xmlValue)
-    [1] "Twenty-five common up-regulated genes of B. pseudomallei during intracellular growth in host macrophages relative to in vitro growth"         
-    [2] "Gene function enrichment analysis of B. pseudomallei common up-regulated and down-regulated genes throughout growth within host macrophages"
-    [3] "List of oligonucleotides used in real-time qPCR experiments" 
-
+xpathSApply(doc, "//table-wrap/caption", xmlValue)
+[1] "Twenty-five common up-regulated genes of B. pseudomallei during intracellular growth in host macrophages relative to in vitro growth"         
+[2] "Gene function enrichment analysis of B. pseudomallei common up-regulated and down-regulated genes throughout growth within host macrophages"
+[3] "List of oligonucleotides used in real-time qPCR experiments" 
+```
 The first function below will list all 23 section titles and the second functions lists only the 8 main sections in the document (not subsections). 
 
 ```R
