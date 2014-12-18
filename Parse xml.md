@@ -6,12 +6,10 @@ The XML version of Open Access articles are downloaded from the [PMC Open Archiv
 The `pmcXML` package includes separate functions to parse full-text, tables
 and supplements from the XML document (`pmcText, pmcTable, pmcSupp`).
 The `pmcText` function splits the XML document into a list of subsections and 
-each subsection is either a vector of paragraphs or sentences which are split 
-using `sentDetect` in the `openNLP` package or `splitP` in this package (this latter option was kept since `sentDetect` does not split on sentences ending in numbers like Table 1).  Finally,  the full path to subsection titles are included in the list names.
+each subsection is either a vector of paragraphs or sentences.  Finally,  the full path to subsection titles are included in the list names.
 
 ```R
 txt <- pmcText(doc, sentence=FALSE)  # list with vector of paragraphs
-txt <- pmcText(doc, openNLP=TRUE)    # list with vector sentences split by openNLP  
 txt <- pmcTxt(doc)   ## default
 length(txt)  # list with title, abstract, 20 subsections,  3 captions and section titles
 [1] 26
@@ -57,7 +55,7 @@ $Abstract
 
 The resulting list can be grouped into all text or main sections and also converted to a Corpus and further analyzed using the text-mining package.
 
-	package(tm)
+	library(tm)
 	Corpus(VectorSource(txt))
 
 The `txt` list can also be searched directly using the `grep` function.  Since these
