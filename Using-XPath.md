@@ -1,8 +1,9 @@
 This section describes some internal XML parsing details using the [XML package](http://cran.r-project.org/web/packages/XML/index.html).   The `pmcOAI` function uses `xmlParse` to generate the XML tree within the R session, so objects are stored as an `XMLInternalDocument` class and can be queried using XPath expressions below. 
 
-    id <- "PMC3418162"
-    doc <- pmcOAI(id)
-
+```R
+id <- "PMC3418162"
+doc <- pmcOAI(id)
+```
 This query list all 87 tags and counts the number of occurrences (only first 16 displayed).
 
     summary(doc)   # or
