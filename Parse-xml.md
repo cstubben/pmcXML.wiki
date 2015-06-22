@@ -10,7 +10,7 @@ each subsection is either a vector of paragraphs or sentences.  Finally,  the fu
 
 ```R
 txt <- pmcText(doc, sentence=FALSE)  # list with vector of paragraphs
-txt <- pmcTxt(doc)   ## default
+txt <- pmcText(doc)   ## default
 length(txt)  # list with title, abstract, 20 subsections,  3 captions and section titles
 [1] 26
 ## Number of sentences
