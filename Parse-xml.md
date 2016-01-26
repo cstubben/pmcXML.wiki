@@ -1,7 +1,14 @@
-The XML version of Open Access articles are downloaded from the [PMC Open Archives Initiative](https://www.ncbi.nlm.nih.gov/pmc/tools/oai/) service using the `pmcOAI` function.  This function removes the namespace for easier XPath queries and adds carets (^) within superscript tags and hyperlinked table footnotes for displaying as plain text (since numeric footnotes are often associated with numeric values or character footnotes are added to ends of locus tags, for example, BPSL0075<sup>a</sup> is displayed as BPSL0075^a and not BPSL0075a since both BPSL0075 and BPSL0075a are valid tag names).  The function also saves a local copy for future use and will use that copy instead of downloading a second time.  In this example, the reference from [Chieng et al. 2012](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3418162) is loaded into R as an `XMLInternalDocument`. For more details on parsing XML using XPath expressions and the XML package, see [[Using XPath]].  
+The XML version of Open Access articles are downloaded from the [PMC Open Archives Initiative](https://www.ncbi.nlm.nih.gov/pmc/tools/oai/) service using the `pmcOAI` function.  This function removes the namespace for easier XPath queries and adds carets (^) within superscript tags and hyperlinked table footnotes for displaying as plain text (since numeric footnotes are often associated with numeric values or character footnotes are added to ends of locus tags, for example, BPSL0075<sup>a</sup> is displayed as BPSL0075^a and not BPSL0075a since both BPSL0075 and BPSL0075a are valid tag names).  In this example, the reference from [Chieng et al. 2012](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3418162) is loaded into R as an `XMLInternalDocument`. For more details on parsing XML using XPath expressions and the XML package, see [[Using XPath]].  
 
     id <- "PMC3418162"
     doc <- pmcOAI(id)
+
+Many XML files have formatting problems, for example, tables nested within paragraph tags (so xpath to get text within paragraphs will return cells within tables too).  In this case, text within bold and italic tags in captions are missing spaces like Fig 2 **intracellular_B. pseudomallei_within**.  You can replace these nodes with the padded spaces using `replaceNodes` below
+
+```R
+x <- xpathSApply(doc, "//bold/italic", xmlValue)
+invisible( lapply( doc["//bold/italic/text()"], function(y) replaceNodes(y, newXMLTextNode(  paste0(" ", x, " ") )   )) )
+```
 
 The `pmcXML` package includes separate functions to parse full-text, tables
 and supplements from the XML document (`pmcText, pmcTable, pmcSupp`).
@@ -11,8 +18,8 @@ each subsection is either a vector of paragraphs or sentences.  Finally,  the fu
 ```R
 txt <- pmcText(doc, sentence=FALSE)  # list with vector of paragraphs
 txt <- pmcText(doc)   ## default
-length(txt)  # list with title, abstract, 20 subsections,  captions and section titles
-[1] 26
+length(txt)  # list with title, abstract, 20 subsections, 8 figures, captions and section titles
+[1] 33
 ## Number of sentences
 sapply(txt, length)
                                                                  Main title 
