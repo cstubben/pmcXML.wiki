@@ -3,10 +3,10 @@ The XML version of Open Access articles are downloaded from the [PMC Open Archiv
     id <- "PMC3418162"
     doc <- pmcOAI(id)
 
-Many XML files are poorly formatted, for example, tables are nested within paragraph tags (so xpath to get text within paragraphs will also return cells within tables).  In this example, text within bold and italic tags are missing spaces like [Fig 2](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3418162/#F2) <b>intracellular<em>B. pseudomallei</em>within</b>.  You can replace these nodes with the padded spaces using `replaceNodes` or `xmlValue` below
+Many XML files are poorly formatted, for example, tables are nested within paragraph tags (so xpath to get text within paragraphs will also return cells within tables).  In this example, text within bold and italic tags are missing spaces like [Fig 2](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3418162/#F2) <b>intracellular<em>B. pseudomallei</em>within</b>.  You can replace these nodes with padded spaces using `replaceNodes` or `xmlValue` below
 
 ```R
-x <- xpathSApply(doc, "//bold/italic", xmlValue)
+x <- xpathSApply(doc, "//caption/p/bold/italic", xmlValue)
 x <- paste0(" ", x, " ")
 for(i in 1:length(x) ) try(xmlValue(doc["//caption/p/bold/italic"][[i]]) <- x[i], silent=TRUE) 
 ```
