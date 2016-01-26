@@ -3,7 +3,7 @@ The XML version of Open Access articles are downloaded from the [PMC Open Archiv
     id <- "PMC3418162"
     doc <- pmcOAI(id)
 
-Many XML files have formatting problems, for example, tables nested within paragraph tags (so xpath to get text within paragraphs will return cells within tables too).  In this case, text within bold and italic tags in captions are missing spaces like Fig 2 **intracellular_B. pseudomallei_within**.  You can replace these nodes with the padded spaces using `replaceNodes` below
+Many XML files are poorly formatted, for example, tables are nested within paragraph tags (so xpath to get text within paragraphs will also return cells within tables).  In this example, text within bold and italic tags are missing spaces like Fig 2 **intracellular_B. pseudomallei_within**.  You can replace these nodes with the padded spaces using `replaceNodes` below
 
 ```R
 x <- xpathSApply(doc, "//bold/italic", xmlValue)
