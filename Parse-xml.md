@@ -3,7 +3,7 @@ The XML version of Open Access articles are downloaded from the [PMC Open Archiv
     id <- "PMC3418162"
     doc <- pmcOAI(id)
 
-Many XML files are poorly formatted, for example, tables are nested within paragraph tags (so xpath to get text within paragraphs will also return cells within tables).  In this example, text within bold and italic tags are missing spaces like Fig 2 <b>intracellular<em>B. pseudomallei</em>within</b>.  You can replace these nodes with the padded spaces using `replaceNodes` below
+Many XML files are poorly formatted, for example, tables are nested within paragraph tags (so xpath to get text within paragraphs will also return cells within tables).  In this example, text within bold and italic tags are missing spaces like [Fig 2](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3418162/#F2) <b>intracellular<em>B. pseudomallei</em>within</b>.  You can replace these nodes with the padded spaces using `replaceNodes` below
 
 ```R
 x <- xpathSApply(doc, "//bold/italic", xmlValue)
@@ -96,9 +96,10 @@ and then the two rows are combined into a single header row for display.
 The caption and footnotes for each table are also saved as attributes.
 
 	x2 <- pmcTable(doc)
-	[1] "Parsing Table 1 Twenty-five common up-regulated genes of B. pseudomallei during intracellular growth in host macrophages relative to in vitro growth"
-	[1] "Parsing Table 2 Gene function enrichment analysis of B. pseudomallei common up-regulated and down-regulated genes throughout growth within host macrophages"
-	[1] "Parsing Table 3 List of oligonucleotides used in real-time qPCR experiments"
+	 Table 1. Twenty-five common up-regulated genes of B. pseudomallei during intracellular growth in host macrophages relative to B. pseudomallei growth
+	 Table 2. Gene function enrichment analysis of B. pseudomallei common up-regulated and down-regulated genes throughout growth within host macrophages
+	 Table 3. List of oligonucleotides used in real-time qPCR experiments
+
 
 	x2[[1]][1:4, 1:4]
 	      Gene                            Description Fold Change (in vivo/in vitro) at the indicated time (h): 1 Fold Change (in vivo/in vitro) at the indicated time (h): 2
