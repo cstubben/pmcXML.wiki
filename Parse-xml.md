@@ -7,7 +7,7 @@ Many XML files are poorly formatted, for example, tables are nested within parag
 
 ```R
 x <- xpathSApply(doc, "//bold/italic", xmlValue)
- x <- paste0(" ", x, " ")
+x <- paste0(" ", x, " ")
 for(i in 1:length(x) ) try(xmlValue(doc["//caption/p/bold/italic"][[i]]) <- x[i], silent=TRUE) 
 ```
 
